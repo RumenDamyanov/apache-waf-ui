@@ -1,0 +1,15 @@
+Source: apache-waf-ui
+Section: web
+Priority: optional
+Maintainer: Rumen Damyanov <contact@rumenx.com>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.22~)
+Standards-Version: 4.5.0
+Homepage: https://github.com/RumenDamyanov/apache-waf-ui
+
+Package: apache-waf-ui
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Web management interface for apache-waf
+ Lightweight web dashboard for managing apache-waf IP block/allow
+ lists. Uses htmx for a responsive, no-framework UI and communicates
+ with apache-waf-api for list operations.

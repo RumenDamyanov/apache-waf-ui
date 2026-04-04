@@ -1,0 +1,25 @@
+[Unit]
+Description=Web management interface for apache-waf
+Documentation=https://github.com/RumenDamyanov/apache-waf-ui
+After=network-online.target apache-waf-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apache-waf-ui
+Group=apache-waf-ui
+ExecStart=/usr/bin/apache-waf-ui -config /etc/apache-waf-ui/config.yaml
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+# Security hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/etc/apache2/waf-lists
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

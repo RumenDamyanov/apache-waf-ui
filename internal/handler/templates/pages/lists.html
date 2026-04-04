@@ -1,0 +1,30 @@
+{{define "lists.html"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>apache-waf — Lists</title>
+    {{template "head" .}}
+</head>
+<body>
+{{template "nav" .}}
+<div class="container">
+    {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+    <h1 style="margin: 20px 0;">Lists</h1>
+    <div class="card">
+        <table>
+            <thead><tr><th>Name</th><th>Entries</th><th></th></tr></thead>
+            <tbody>
+                {{range .Lists}}
+                <tr>
+                    <td><a href="/lists/{{.Name}}">{{.Name}}</a></td>
+                    <td>{{.Entries}}</td>
+                    <td><a href="/lists/{{.Name}}" class="btn btn-primary">View</a></td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>{{end}}
