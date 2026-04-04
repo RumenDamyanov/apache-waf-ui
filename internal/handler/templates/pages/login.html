@@ -1,0 +1,24 @@
+{{define "login.html"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>apache-waf — Login</title>
+    {{template "head" .}}
+</head>
+<body>
+<div class="container" style="max-width: 400px; margin-top: 100px;">
+    <div class="card">
+        <h2 style="margin-bottom: 16px;">apache-waf Login</h2>
+        {{if .}}{{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}{{end}}
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required autofocus>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Log in</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>{{end}}

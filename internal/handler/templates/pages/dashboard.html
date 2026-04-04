@@ -1,0 +1,50 @@
+{{define "dashboard.html"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>apache-waf — Dashboard</title>
+    {{template "head" .}}
+</head>
+<body>
+{{template "nav" .}}
+<div class="container">
+    {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+    <h1 style="margin: 20px 0;">Dashboard</h1>
+    <div class="stats">
+        <div class="card stat">
+            <div class="value">{{len .Lists}}</div>
+            <div class="label">Lists</div>
+        </div>
+        <div class="card stat">
+            <div class="value">{{.Total}}</div>
+            <div class="label">Total Entries</div>
+        </div>
+        <div class="card stat">
+            <div class="value">{{.APIStatus}}</div>
+            <div class="label">API Status</div>
+        </div>
+    </div>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2>Lists</h2>
+            <form method="POST" action="/reload">
+                <button type="submit" class="btn btn-success">Reload Apache</button>
+            </form>
+        </div>
+        <table>
+            <thead><tr><th>Name</th><th>Entries</th><th></th></tr></thead>
+            <tbody>
+                {{range .Lists}}
+                <tr>
+                    <td><a href="/lists/{{.Name}}">{{.Name}}</a></td>
+                    <td>{{.Entries}}</td>
+                    <td><a href="/lists/{{.Name}}" class="btn btn-primary">View</a></td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>{{end}}

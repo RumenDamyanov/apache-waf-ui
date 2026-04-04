@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+export GOPATH = $(CURDIR)/.gopath
+export GOCACHE = $(CURDIR)/.gocache
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	make build VERSION=$(shell dpkg-parsechangelog -S Version | sed 's/-[^-]*$$//')
+
+override_dh_auto_install:
+	install -D -m 0755 apache-waf-ui debian/apache-waf-ui/usr/bin/apache-waf-ui
+	install -D -m 0644 dist/apache-waf-ui.service debian/apache-waf-ui/usr/lib/systemd/system/apache-waf-ui.service
+	install -D -m 0640 conf/config.example.yaml debian/apache-waf-ui/etc/apache-waf-ui/config.yaml
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -f apache-waf-ui
+	rm -rf .gopath .gocache
+	dh_auto_clean

@@ -1,0 +1,18 @@
+# apache-waf-ui configuration
+
+# API endpoint (apache-waf-api)
+api_url: "http://127.0.0.1:8080"
+
+# Web server
+listen: ":8082"
+
+# Session
+session_secret: "CHANGE-ME-TO-RANDOM-SECRET"
+session_max_age: 3600
+
+# Authentication (basic)
+auth_user: admin
+auth_pass: "CHANGE-ME"
+
+# Logging
+log_level: info

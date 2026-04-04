@@ -1,0 +1,41 @@
+{{define "list_detail.html"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>apache-waf — {{.List.Name}}</title>
+    {{template "head" .}}
+</head>
+<body>
+{{template "nav" .}}
+<div class="container">
+    {{if .Success}}<div class="alert alert-success">Entry {{.Success}} successfully.</div>{{end}}
+    <h1 style="margin: 20px 0;">{{.List.Name}}</h1>
+    <div class="card">
+        <h3 style="margin-bottom:12px;">Add Entry</h3>
+        <form method="POST" action="/lists/{{.List.Name}}/entries" style="display:flex;gap:8px;">
+            <input type="text" name="ip" placeholder="IP address or CIDR" required style="flex:1;padding:8px;border:1px solid #ddd;border-radius:4px;">
+            <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+    </div>
+    <div class="card">
+        <h3 style="margin-bottom:12px;">Entries ({{len .List.Entries}})</h3>
+        <table>
+            <thead><tr><th>IP / CIDR</th><th></th></tr></thead>
+            <tbody>
+                {{range .List.Entries}}
+                <tr>
+                    <td>{{.}}</td>
+                    <td>
+                        <form method="POST" action="/lists/{{$.List.Name}}/entries/{{.}}/delete" style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>{{end}}

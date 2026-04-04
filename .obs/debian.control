@@ -1,0 +1,13 @@
+Source: apache-waf-ui
+Section: web
+Priority: optional
+Maintainer: Rumen Damyanov <contact@rumenx.com>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.22~)
+Standards-Version: 4.6.0
+Homepage: https://github.com/RumenDamyanov/apache-waf-ui
+
+Package: apache-waf-ui
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: apache-waf-ui service
+ Apache WAF ecosystem service. See project README for details.
